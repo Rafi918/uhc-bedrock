@@ -1,40 +1,24 @@
 {
   "format_version": 2,
   "header": {
-    "name": "UHC Lobby Visual Scripts",
-    "description": "Standalone lobby presentation scripts, items, and Arabic display helpers. Does not run match logic.",
+    "name": "UHC Lobby Visual Staging",
+    "description": "Staging area for lobby items and drop-in scripts. Fold scripts into UHC Core at merge; this pack is not a separate runtime script pack.",
     "uuid": "c5e0a3b4-9d6f-4013-be4c-7f8a0b2d3c95",
-    "version": [1, 0, 0],
+    "version": [1, 0, 1],
     "min_engine_version": [1, 26, 70]
   },
   "modules": [
     {
-      "description": "Lobby visual data and custom items",
+      "description": "Lobby visual custom items for staging",
       "type": "data",
       "uuid": "d6f1b4c5-0e70-4124-cf5d-809b1c3e4da6",
-      "version": [1, 0, 0]
-    },
-    {
-      "description": "Lobby presentation scripts",
-      "type": "script",
-      "language": "javascript",
-      "entry": "scripts/lobby/index.js",
-      "uuid": "e7a2c5d6-1f81-4235-d06e-91ac2d4f5eb7",
-      "version": [1, 0, 0]
+      "version": [1, 0, 1]
     }
   ],
   "dependencies": [
     {
       "uuid": "a3c8e1f2-7b4d-4e91-9c2a-5f6d8e0b1a73",
       "version": [1, 0, 0]
-    },
-    {
-      "module_name": "@minecraft/server",
-      "version": "2.12.0"
-    },
-    {
-      "module_name": "@minecraft/server-ui",
-      "version": "2.4.0"
     }
   ],
   "metadata": {

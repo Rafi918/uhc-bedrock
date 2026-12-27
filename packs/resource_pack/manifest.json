@@ -2,9 +2,9 @@
   "format_version": 2,
   "header": {
     "name": "UHC Lobby Visual",
-    "description": "Lantern, crescent, gold-and-obsidian identity for the UHC lobby, HUD, and items.",
+    "description": "Lantern, crescent, gold-and-obsidian identity for the UHC waiting lobby, HUD, and items.",
     "uuid": "a3c8e1f2-7b4d-4e91-9c2a-5f6d8e0b1a73",
-    "version": [1, 0, 0],
+    "version": [1, 0, 1],
     "min_engine_version": [1, 26, 70],
     "pack_scope": "world"
   },
@@ -13,7 +13,7 @@
       "description": "UHC lobby resource pack",
       "type": "resources",
       "uuid": "b4d9f2a3-8c5e-4f02-ad3b-6e7f9a1c2b84",
-      "version": [1, 0, 0]
+      "version": [1, 0, 1]
     }
   ],
   "metadata": {

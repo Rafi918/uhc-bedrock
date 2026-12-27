@@ -1,10 +1,14 @@
 // Compact HUD payload for ui/uhc_hud.json.
 // Title payloads stay ASCII so Arabic shaping never fights the badge.
 // Example: uhc:hud:LOBBY 12 ±500
+//
+// When folded into UHC Core, pass opts.isTitleLocked = titleLocked from util.js
+// so HUD pulses never overwrite a locked match announcement.
 
 import { VISUAL } from "./visual_config.js";
 
 const PHASES = new Set(["LOBBY", "GRACE", "PLAYING", "ENDED"]);
+const lastPayloadByPlayer = new Map();
 
 export function encodeHudPayload(state = {}) {
   const phase = PHASES.has(state.phase) ? state.phase : "LOBBY";
@@ -30,9 +34,39 @@ export function decodeHudPayload(text) {
   };
 }
 
+export function playerHudKey(player) {
+  return player?.id ?? player?.name ?? null;
+}
+
+export function shouldSendHudPayload(playerKey, payload, opts = {}) {
+  if (!playerKey) return false;
+  if (opts.titleLocked === true) return false;
+  if (typeof opts.isTitleLocked === "function" && opts.isTitleLocked(opts.player) === true) {
+    return false;
+  }
+  return lastPayloadByPlayer.get(playerKey) !== payload;
+}
+
+export function rememberHudPayload(playerKey, payload) {
+  if (!playerKey) return;
+  lastPayloadByPlayer.set(playerKey, payload);
+}
+
+export function forgetHudPayload(playerKey) {
+  if (!playerKey) return;
+  lastPayloadByPlayer.delete(playerKey);
+}
+
+export function resetHudCache() {
+  lastPayloadByPlayer.clear();
+}
+
 export function pushHud(player, state, opts = {}) {
   if (!player) return false;
+  const key = playerHudKey(player);
   const payload = encodeHudPayload(state);
+  if (!shouldSendHudPayload(key, payload, { ...opts, player })) return false;
+
   const stay = opts.stayTicks ?? VISUAL.hudStayTicks;
   try {
     player.onScreenDisplay.setTitle(payload, {
@@ -41,11 +75,13 @@ export function pushHud(player, state, opts = {}) {
       stayDuration: stay,
       fadeOutDuration: 0,
     });
+    rememberHudPayload(key, payload);
     return true;
   } catch {
     if (VISUAL.actionbarFallback) {
       try {
         player.onScreenDisplay.setActionBar(payload.slice(VISUAL.hudPrefix.length));
+        rememberHudPayload(key, payload);
         return true;
       } catch {
         return false;

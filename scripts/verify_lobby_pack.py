@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate lobby visual pack JSON, JS syntax, PNG headers, and Arabic unit tests."""
+"""Validate lobby visual pack JSON, JS syntax, PNG headers, and unit tests."""
 from __future__ import annotations
 
 import json
@@ -13,7 +13,12 @@ PACK_DIRS = [
     ROOT / "packs" / "behavior_pack",
 ]
 JS_FILES = list((ROOT / "packs" / "behavior_pack" / "scripts").rglob("*.js"))
-FORBIDDEN = {"config.js"}
+FORBIDDEN_NAMES = {"config.js"}
+MUST_NOT_EXIST = [
+    ROOT / "packs" / "behavior_pack" / "scripts" / "lobby" / "index.js",
+    ROOT / "packs" / "resource_pack" / "textures" / "terrain_texture.json",
+    ROOT / "packs" / "resource_pack" / "sounds" / "sound_definitions.json",
+]
 
 
 def fail(msg: str) -> None:
@@ -21,18 +26,41 @@ def fail(msg: str) -> None:
     sys.exit(1)
 
 
+def check_absent() -> None:
+    for path in MUST_NOT_EXIST:
+        if path.exists():
+            fail(f"expected deleted: {path.relative_to(ROOT)}")
+        print(f"ABSENT {path.relative_to(ROOT)}")
+
+
 def check_json() -> int:
     count = 0
     for folder in PACK_DIRS:
         for path in sorted(folder.rglob("*.json")):
-            if path.name in FORBIDDEN:
+            if path.name in FORBIDDEN_NAMES:
                 fail(f"refusing to inspect forbidden file {path}")
             try:
                 json.loads(path.read_text(encoding="utf-8"))
             except json.JSONDecodeError as exc:
                 fail(f"{path.relative_to(ROOT)}: {exc}")
+            tool = subprocess.run(
+                ["python3", "-m", "json.tool", str(path)],
+                capture_output=True,
+                text=True,
+            )
+            if tool.returncode != 0:
+                fail(f"json.tool {path.relative_to(ROOT)}: {tool.stderr.strip()}")
             count += 1
             print(f"JSON OK  {path.relative_to(ROOT)}")
+    hud = (ROOT / "packs" / "resource_pack" / "ui" / "hud_screen.json").read_text(encoding="utf-8")
+    if "title_text" in hud:
+        fail("hud_screen.json must not override vanilla title_text yet")
+    print("HUD  OK  hud_screen.json is additive only")
+    bp_manifest = json.loads((ROOT / "packs" / "behavior_pack" / "manifest.json").read_text(encoding="utf-8"))
+    types = {module.get("type") for module in bp_manifest.get("modules", [])}
+    if "script" in types:
+        fail("staging behavior pack must not declare a script module")
+    print("BP   OK  staging manifest has no script module")
     return count
 
 
@@ -55,6 +83,11 @@ def check_js() -> int:
             fail(f"{path.relative_to(ROOT)}: {result.stderr.strip()}")
         count += 1
         print(f"JS   OK  {path.relative_to(ROOT)}")
+    menus = (ROOT / "packs" / "behavior_pack" / "scripts" / "lobby" / "lobby_menus.js").read_text(encoding="utf-8")
+    for needle in ("camera.clear", "playerLeave", "runInterval", "runTimeout", "clearRun"):
+        if needle not in menus:
+            fail(f"lobby_menus.js missing auto-clear piece: {needle}")
+    print("CAM  OK  join camera auto-clear hooks present")
     return count
 
 
@@ -70,6 +103,7 @@ def check_unit() -> None:
 
 
 def main() -> None:
+    check_absent()
     json_count = check_json()
     png_count = check_png()
     js_count = check_js()
