@@ -1,0 +1,40 @@
+pack.name=UHC Lobby Visual
+pack.description=Lantern and crescent identity for the UHC waiting lobby
+
+item.uhc:menu_compass.name=UHC Info
+item.uhc:team_banner.name=Teams
+item.uhc:cosmetic_star.name=Appearance
+item.uhc:rules_scroll.name=Rules
+
+uhc.hud.phase.lobby=Lobby
+uhc.hud.phase.grace=Grace Period
+uhc.hud.phase.playing=Fight
+uhc.hud.phase.ended=Ended
+
+uhc.menu.title=UHC
+uhc.menu.body=Lantern waiting lobby. Choose what to view.
+uhc.menu.teams=Teams
+uhc.menu.rules=Rules
+uhc.menu.stats=Leaderboard
+uhc.menu.appearance=Appearance
+uhc.menu.settings=Settings
+uhc.menu.language=Language
+uhc.menu.close=Close
+
+uhc.menu.rules.title=UHC Rules
+uhc.menu.rules.body=Natural health regeneration stays on. PvP is off during the grace period and turns on afterward. The border starts shrinking after the grace period. Keep inventory is off. Players can return during the respawn window; after that, death is final. Match start happens outside the lobby, and scatter positions are random every game.
+uhc.menu.teams.title=Teams
+uhc.menu.teams.body=Teams are assigned before scatter. Scatter positions are random each game.
+uhc.menu.stats.title=Leaderboard
+uhc.menu.stats.body=Wins and kills update after each match.
+uhc.menu.appearance.title=Appearance
+uhc.menu.appearance.body=Lobby-only particles and titles. Nothing here changes combat.
+uhc.menu.settings.title=Settings
+uhc.menu.settings.arabic_native=Arabic: native (26.70+)
+uhc.menu.settings.arabic_fallback=Arabic: visual fallback
+
+uhc.join.title=UHC
+uhc.join.subtitle=The lantern is lit.
+uhc.season.ramadan=Ramadan nights
+uhc.win.title=Victory
+uhc.win.subtitle=The last lantern stands.

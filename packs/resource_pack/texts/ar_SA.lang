@@ -1,0 +1,40 @@
+pack.name=هوية ردهة انتظار UHC
+pack.description=هوية الفوانيس والهلال لردهة انتظار UHC
+
+item.uhc:menu_compass.name=معلومات UHC
+item.uhc:team_banner.name=الفرق
+item.uhc:cosmetic_star.name=المظهر
+item.uhc:rules_scroll.name=القوانين
+
+uhc.hud.phase.lobby=ردهة الانتظار
+uhc.hud.phase.grace=فترة السماح
+uhc.hud.phase.playing=القتال
+uhc.hud.phase.ended=انتهت
+
+uhc.menu.title=UHC
+uhc.menu.body=ردهة انتظار الفوانيس. اختر ما تريد الاطلاع عليه.
+uhc.menu.teams=الفرق
+uhc.menu.rules=القوانين
+uhc.menu.stats=لوحة الصدارة
+uhc.menu.appearance=المظهر
+uhc.menu.settings=الإعدادات
+uhc.menu.language=اللغة
+uhc.menu.close=إغلاق
+
+uhc.menu.rules.title=قوانين UHC
+uhc.menu.rules.body=يبقى التجدد الطبيعي للصحة مفعّلاً. القتال متوقف خلال فترة السماح ويبدأ بعدها. تبدأ الحدود بالانكماش بعد فترة السماح. الاحتفاظ بالمخزون غير مفعّل. يمكن العودة خلال نافذة العودة، ثم يصبح الموت نهائياً. بدء المباراة يتم من خارج ردهة الانتظار، والتوزيع عشوائي في كل مباراة.
+uhc.menu.teams.title=الفرق
+uhc.menu.teams.body=تُحدَّد الفرق قبل التوزيع. مواقع التوزيع عشوائية في كل مباراة.
+uhc.menu.stats.title=لوحة الصدارة
+uhc.menu.stats.body=تتحدث الانتصارات وعدد القتلى بعد كل مباراة.
+uhc.menu.appearance.title=المظهر
+uhc.menu.appearance.body=مؤثرات وألقاب لردهة الانتظار فقط. لا شيء هنا يغيّر القتال.
+uhc.menu.settings.title=الإعدادات
+uhc.menu.settings.arabic_native=العربية: العرض الأصلي لإصدار 26.70 فما فوق
+uhc.menu.settings.arabic_fallback=العربية: العرض الاحتياطي
+
+uhc.join.title=UHC
+uhc.join.subtitle=أُشعل الفانوس.
+uhc.season.ramadan=ليالي رمضان
+uhc.win.title=فوز
+uhc.win.subtitle=بقي الفانوس الأخير.

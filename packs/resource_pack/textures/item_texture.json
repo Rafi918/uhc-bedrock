@@ -1,0 +1,18 @@
+{
+  "resource_pack_name": "uhc_lobby_visual",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "uhc_menu_compass": {
+      "textures": "textures/items/uhc_menu_compass"
+    },
+    "uhc_team_banner": {
+      "textures": "textures/items/uhc_team_banner"
+    },
+    "uhc_cosmetic_star": {
+      "textures": "textures/items/uhc_cosmetic_star"
+    },
+    "uhc_rules_scroll": {
+      "textures": "textures/items/uhc_rules_scroll"
+    }
+  }
+}

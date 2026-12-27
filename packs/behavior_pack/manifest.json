@@ -1,0 +1,28 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "UHC Lobby Visual Staging",
+    "description": "Staging area for lobby items and drop-in scripts. Fold scripts into UHC Core at merge; this pack is not a separate runtime script pack.",
+    "uuid": "c5e0a3b4-9d6f-4013-be4c-7f8a0b2d3c95",
+    "version": [1, 0, 1],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {
+      "description": "Lobby visual custom items for staging",
+      "type": "data",
+      "uuid": "d6f1b4c5-0e70-4124-cf5d-809b1c3e4da6",
+      "version": [1, 0, 1]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a3c8e1f2-7b4d-4e91-9c2a-5f6d8e0b1a73",
+      "version": [1, 0, 0]
+    }
+  ],
+  "metadata": {
+    "authors": ["UHC Bedrock"],
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "hud",
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "uhc_status_panel@uhc_hud.uhc_status_panel": {}
+          }
+        ]
+      }
+    ]
+  }
+}
