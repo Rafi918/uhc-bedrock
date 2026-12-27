@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "uhc:cosmetic_star",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "uhc_cosmetic_star",
+      "minecraft:display_name": {
+        "value": "item.uhc:cosmetic_star.name"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

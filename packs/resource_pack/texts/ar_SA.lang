@@ -1,0 +1,43 @@
+pack.name=هوية لوبي UHC
+pack.description=هوية الفوانيس والهلال للوبي UHC
+
+item.uhc:menu_compass.name=قائمة UHC
+item.uhc:team_banner.name=الفرق
+item.uhc:cosmetic_star.name=زينة اللوبي
+item.uhc:rules_scroll.name=القوانين
+
+uhc.hud.phase.lobby=اللوبي
+uhc.hud.phase.grace=السماح
+uhc.hud.phase.playing=القتال
+uhc.hud.phase.ended=انتهت
+
+uhc.menu.title=UHC
+uhc.menu.body=لوبي الفوانيس. اختر وجهتك.
+uhc.menu.play=جاهز / الانتظار
+uhc.menu.teams=الفرق
+uhc.menu.rules=القوانين
+uhc.menu.stats=المتصدرون
+uhc.menu.cosmetics=الزينة
+uhc.menu.settings=الإعدادات
+uhc.menu.language=اللغة
+uhc.menu.close=إغلاق
+
+uhc.menu.rules.title=قوانين UHC
+uhc.menu.rules.body=لا يوجد تجدد طبيعي للصحة. التفاح الذهبي والرؤوس مهمة. الحدود تضيق. الموت نهائي بعد نافذة الرجعة.
+uhc.menu.teams.title=الفرق
+uhc.menu.teams.body=اختر فريقاً واللوبي مفتوح. يتوقف تغيير الفرق عند بدء التوزيع.
+uhc.menu.stats.title=المتصدرون
+uhc.menu.stats.body=تتحدث الانتصارات والقتل بعد كل مباراة.
+uhc.menu.cosmetics.title=الزينة
+uhc.menu.cosmetics.body=جسيمات وألقاب للوبي فقط. لا شيء هنا يغيّر القتال.
+uhc.menu.settings.title=الإعدادات
+uhc.menu.settings.arabic_native=العربية: أصلية (26.70+)
+uhc.menu.settings.arabic_fallback=العربية: عرض احتياطي
+uhc.menu.queue.ready=أنت جاهز.
+uhc.menu.queue.wait=بانتظار اللاعبين.
+
+uhc.join.title=UHC
+uhc.join.subtitle=أُشعل الفانوس.
+uhc.season.ramadan=ليالي رمضان
+uhc.win.title=فوز
+uhc.win.subtitle=بقي الفانوس الأخير.

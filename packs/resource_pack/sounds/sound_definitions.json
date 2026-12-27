@@ -1,0 +1,95 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "uhc.lobby.join": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "random.orb",
+          "volume": 0.55,
+          "pitch": 0.85
+        }
+      ]
+    },
+    "uhc.lobby.menu": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "random.click",
+          "volume": 0.7,
+          "pitch": 1.15
+        }
+      ]
+    },
+    "uhc.lobby.ready": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "note.chime",
+          "volume": 0.8,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "uhc.countdown.tick": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "note.hat",
+          "volume": 0.65,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "uhc.countdown.go": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "raid.horn",
+          "volume": 0.7,
+          "pitch": 1.05
+        }
+      ]
+    },
+    "uhc.match.grace_end": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "mob.wither.spawn",
+          "volume": 0.35,
+          "pitch": 1.2
+        }
+      ]
+    },
+    "uhc.match.border": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "beacon.deactivate",
+          "volume": 0.55,
+          "pitch": 0.8
+        }
+      ]
+    },
+    "uhc.match.victory": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "ui.toast.challenge_complete",
+          "volume": 0.9,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "uhc.lobby.lantern": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "ambient.cave",
+          "volume": 0.12,
+          "pitch": 1.4
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+pack.name=UHC Lobby Visual
+pack.description=Lantern and crescent identity for the UHC lobby
+
+item.uhc:menu_compass.name=UHC Menu
+item.uhc:team_banner.name=Teams
+item.uhc:cosmetic_star.name=Lobby Cosmetics
+item.uhc:rules_scroll.name=Rules
+
+uhc.hud.phase.lobby=Lobby
+uhc.hud.phase.grace=Grace
+uhc.hud.phase.playing=Fight
+uhc.hud.phase.ended=Ended
+
+uhc.menu.title=UHC
+uhc.menu.body=Lantern lobby. Choose where to go.
+uhc.menu.play=Ready / Queue
+uhc.menu.teams=Teams
+uhc.menu.rules=Rules
+uhc.menu.stats=Leaderboard
+uhc.menu.cosmetics=Cosmetics
+uhc.menu.settings=Settings
+uhc.menu.language=Language
+uhc.menu.close=Close
+
+uhc.menu.rules.title=UHC Rules
+uhc.menu.rules.body=No natural regeneration. Golden apples and heads matter. The border closes. Death is final after the respawn window.
+uhc.menu.teams.title=Teams
+uhc.menu.teams.body=Pick a team while the lobby is open. Team changes lock when scatter starts.
+uhc.menu.stats.title=Leaderboard
+uhc.menu.stats.body=Wins and kills update after each match.
+uhc.menu.cosmetics.title=Cosmetics
+uhc.menu.cosmetics.body=Lobby-only particles and titles. Nothing here changes combat.
+uhc.menu.settings.title=Settings
+uhc.menu.settings.arabic_native=Arabic: native (26.70+)
+uhc.menu.settings.arabic_fallback=Arabic: visual fallback
+uhc.menu.queue.ready=You are ready.
+uhc.menu.queue.wait=Waiting for players.
+
+uhc.join.title=UHC
+uhc.join.subtitle=The lantern is lit.
+uhc.season.ramadan=Ramadan nights
+uhc.win.title=Victory
+uhc.win.subtitle=The last lantern stands.

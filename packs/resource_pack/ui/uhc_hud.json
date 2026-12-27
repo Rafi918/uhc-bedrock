@@ -1,0 +1,79 @@
+{
+  "namespace": "uhc_hud",
+  "uhc_panel_bg": {
+    "type": "image",
+    "texture": "textures/ui/uhc_panel",
+    "size": ["100%", "100%"],
+    "alpha": 0.88
+  },
+  "uhc_crescent": {
+    "type": "image",
+    "texture": "textures/ui/uhc_crescent",
+    "size": [12, 12],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [4, 0]
+  },
+  "uhc_badge_label": {
+    "$update_string": "uhc:hud:",
+    "type": "label",
+    "text": "#text",
+    "color": [0.96, 0.91, 0.78],
+    "shadow": true,
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [18, 0],
+    "controls": [
+      {
+        "data_control": {
+          "type": "panel",
+          "size": [0, 0],
+          "property_bag": {
+            "#preserved_text": ""
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#preserved_text",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - $update_string) = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "data_control",
+        "source_property_name": "(#preserved_text - $update_string)",
+        "target_property_name": "#text"
+      }
+    ]
+  },
+  "uhc_status_panel": {
+    "type": "panel",
+    "size": [176, 22],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, 10],
+    "controls": [
+      {
+        "bg@uhc_hud.uhc_panel_bg": {}
+      },
+      {
+        "crescent@uhc_hud.uhc_crescent": {}
+      },
+      {
+        "badge@uhc_hud.uhc_badge_label": {}
+      }
+    ]
+  }
+}
